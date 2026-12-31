@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aidan Jones | Propulsion, Mechanical Design & Robotics</title>
+  <meta name="description" content="Mechanical Engineering portfolio of Aidan Jones — UC Berkeley Class of 2027. Propulsion systems, aerospace hardware design, and robotics." />
+
+  <!-- Google Fonts: Cinzel, Crimson Pro, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel', 'Georgia', 'serif'],
+            serif: ['Crimson Pro', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            parchment: '#F5EFE0',
+            parchmentDeep: '#EDE4CE',
+            vellum: '#FCF9F1',
+            hairline: '#C9B996',
+            forest: '#264B34',
+            forestHover: '#1C3927',
+            brass: '#B5852A',
+            rust: '#9E4A2F',
+            steel: '#2D4E6B',
+            ink: '#1F2622',
+            slateMuted: '#4F5952',
+            propBg: '#F7EAE5',
+            mechBg: '#E6EFE9',
+            roboBg: '#E7EEF4',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F5EFE0;
+      color: #1F2622;
+      overflow-x: hidden;
+      background-image: radial-gradient(ellipse at 50% 0%, rgba(252, 249, 241, 0.88), rgba(245, 239, 224, 0.5) 60%, rgba(201, 185, 150, 0.25) 100%);
+    }
+
+    /* Refined double-ruled hairline vellum card */
+    .vellum-card {
+      background-color: #FCF9F1;
+      border: 1px solid #C9B996;
+      box-shadow: 0 2px 10px rgba(31, 38, 34, 0.04), inset 0 0 0 3px #FCF9F1, inset 0 0 0 4px rgba(181, 133, 42, 0.26);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .vellum-card-hover:hover {
+      transform: translateY(-3px);
+      border-color: #B5852A;
+      box-shadow: 0 14px 28px -10px rgba(31, 38, 34, 0.12), inset 0 0 0 3px #FCF9F1, inset 0 0 0 4px rgba(181, 133, 42, 0.42);
+    }
+
+    /* Brass hairline divider */
+    .brass-divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, #C9B996 20%, #B5852A 50%, #C9B996 80%, transparent);
+      opacity: 0.75;
+    }
+
+    /* Compact parchment placeholder for unloaded photos */
+    .photo-placeholder {
+      background-color: #EDE4CE;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(181, 133, 42, 0.05),
+        rgba(181, 133, 42, 0.05) 10px,
+        transparent 10px,
+        transparent 20px
+      );
+      border: 1px dashed #B8A682;
+    }
+
+    /* Hide empty photo frames when toggled on */
+    body.hide-empty-frames .empty-photo-slot {
+      display: none !important;
+    }
+
+    /* Active nav link */
+    .nav-link.active {
+      color: #264B34;
+      font-weight: 600;
+    }
+
+    /* Warm subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F5EFE0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C7B99D;
+      border-radius: 5px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B5852A;
+    }
+
+    .modal-backdrop {
+      transition: opacity 0.2s ease;
+    }
+    .modal-panel {
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-brass/25 selection:text-ink">
+
+  <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 border-b border-hairline bg-parchment/95 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#top" class="font-display font-bold tracking-[0.14em] text-sm sm:text-base text-ink hover:text-forest transition-colors">
+          AIDAN JONES
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slateMuted" aria-label="Primary Navigation">
+          <a href="#projects" class="nav-link hover:text-forest transition-colors">Projects</a>
+          <a href="#experience" class="nav-link hover:text-forest transition-colors">Experience</a>
+          <a href="#skills" class="nav-link hover:text-forest transition-colors">Skills</a>
+          <a href="#about" class="nav-link hover:text-forest transition-colors">About</a>
+          <a href="#contact" class="nav-link hover:text-forest transition-colors">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5">
+          <button
+            id="openPhotoDrawerBtn"
+            type="button"
+            class="hidden items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-vellum border border-hairline text-ink text-xs font-semibold hover:border-brass hover:bg-parchmentDeep/60 transition-colors"
+          >
+            <svg class="w-4 h-4 text-brass" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            <span class="hidden sm:inline">Load PDF Photos</span>
+            <span id="loadedPhotoBadge" class="px-1.5 py-0.5 rounded bg-parchmentDeep text-slateMuted font-mono text-[10px]">0/23</span>
+          </button>
+
+          <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg border border-hairline bg-vellum text-ink">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-hairline bg-vellum px-4 py-3 space-y-1 text-sm">
+      <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-lg text-ink hover:bg-parchmentDeep">Projects</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2 rounded-lg text-ink hover:bg-parchmentDeep">Experience</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-lg text-ink hover:bg-parchmentDeep">Skills</a>
+      <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg text-ink hover:bg-parchmentDeep">About</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-ink hover:bg-parchmentDeep">Contact</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="top" class="pt-12 pb-12 sm:pt-16 sm:pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl">
+        <p class="font-mono text-xs uppercase tracking-[0.16em] text-brass font-semibold mb-3">
+          B.S. Mechanical Engineering · UC Berkeley '27 · Berkeley &amp; Los Angeles, CA
+        </p>
+        <h1 class="font-display text-5xl sm:text-6xl font-bold text-ink tracking-tight leading-[1.06]">
+          Aidan Jones
+        </h1>
+        <p class="mt-5 font-serif text-xl sm:text-2xl text-slateMuted leading-relaxed max-w-3xl">
+          Designing hardware from first principles to physical validation.
+        </p>
+
+        <!-- Core Focus Pills -->
+        <div class="mt-6 flex flex-wrap gap-2.5 text-xs font-semibold">
+          <span class="px-3.5 py-1.5 rounded-full bg-propBg text-rust border border-rust/25">
+            Propulsion &amp; Thermal Systems
+          </span>
+          <span class="px-3.5 py-1.5 rounded-full bg-mechBg text-forest border border-forest/25">
+            Mechanical Design &amp; Testing
+          </span>
+          <span class="px-3.5 py-1.5 rounded-full bg-roboBg text-steel border border-steel/25">
+            Robotics &amp; Mechatronics
+          </span>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-forest text-vellum font-semibold text-sm hover:bg-forestHover transition-colors shadow-sm">
+            <span>Explore Projects</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+          </a>
+          <a href="#contact" class="inline-flex items-center px-5 py-3 rounded-xl bg-vellum border border-hairline text-ink font-semibold text-sm hover:border-brass hover:bg-parchmentDeep/50 transition-colors">
+            Get in Touch
+          </a>
+          <a href="https://www.linkedin.com/in/aidanjones7/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl bg-vellum border border-hairline text-ink font-semibold text-sm hover:border-brass hover:bg-parchmentDeep/50 transition-colors">
+            <span>LinkedIn</span>
+            <svg class="w-3.5 h-3.5 text-brass" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Compact 4-Stat Bar -->
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="vellum-card rounded-xl px-5 py-4">
+          <div class="font-display text-base font-bold text-ink">SpaceX &amp; Rocket Lab</div>
+          <div class="mt-1 text-xs text-slateMuted">Aerospace Internships</div>
+        </div>
+        <div class="vellum-card rounded-xl px-5 py-4">
+          <div class="font-display text-base font-bold text-ink">20+</div>
+          <div class="mt-1 text-xs text-slateMuted">MIL-STD-810 Test Campaigns</div>
+        </div>
+        <div class="vellum-card rounded-xl px-5 py-4">
+          <div class="font-display text-base font-bold text-ink">10+</div>
+          <div class="mt-1 text-xs text-slateMuted">Released Flight/Test Drawings</div>
+        </div>
+        <div class="vellum-card rounded-xl px-5 py-4">
+          <div class="font-display text-base font-bold text-ink">3.5 GPA</div>
+          <div class="mt-1 text-xs text-slateMuted">UC Berkeley MechE '27</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="brass-divider"></div></div>
+
+  <!-- ==================== SELECTED PROJECTS SECTION ==================== -->
+  <section id="projects" class="py-16 sm:py-20 scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-brass font-semibold">Portfolio</p>
+          <h2 class="mt-1.5 font-display text-3xl sm:text-4xl font-bold text-ink">Selected Projects</h2>
+          <p class="mt-2 font-serif text-lg text-slateMuted max-w-2xl">
+            Systems engineered from analysis through fabrication and test. Click any project card to open the full technical case study.
+          </p>
+        </div>
+
+        <!-- Discipline Filter Buttons -->
+        <div id="filterBar" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- 6 Flagship Projects (2-Column Grid, items-start for natural image heights) -->
+      <div id="flagshipWrapper">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="font-mono text-xs uppercase tracking-[0.16em] text-slateMuted font-semibold">Flagship Projects</span>
+          <div class="h-px flex-1 bg-hairline"></div>
+        </div>
+        <div id="flagshipGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start"></div>
+      </div>
+
+      <!-- 6 Additional Projects (3-Column Grid, items-start for natural image heights) -->
+      <div id="additionalWrapper" class="mt-14">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="font-mono text-xs uppercase tracking-[0.16em] text-slateMuted font-semibold">Additional Projects</span>
+          <div class="h-px flex-1 bg-hairline"></div>
+        </div>
+        <div id="additionalGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="brass-divider"></div></div>
+
+  <!-- ==================== EXPERIENCE & EDUCATION TIMELINE ==================== -->
+  <section id="experience" class="py-16 sm:py-20 scroll-mt-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-brass font-semibold">Background</p>
+        <h2 class="mt-1.5 font-display text-3xl sm:text-4xl font-bold text-ink">Experience &amp; Education</h2>
+      </div>
+
+      <div class="relative border-l-2 border-hairline ml-3 sm:ml-4 space-y-8">
+        <!-- SpaceX -->
+        <div class="relative pl-8 sm:pl-10">
+          <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-rust ring-4 ring-parchment"></span>
+          <div class="vellum-card rounded-2xl p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-display text-xl font-bold text-ink">SpaceX</h3>
+                <p class="text-sm font-semibold text-rust">Launch Engineering Intern — Falcon 9 Ops &amp; Automation</p>
+              </div>
+              <span class="font-mono text-xs px-3 py-1 rounded-full bg-parchmentDeep border border-hairline text-slateMuted w-fit">May – Jul 2026</span>
+            </div>
+            <ul class="space-y-1.5 text-sm sm:text-base text-slateMuted list-disc list-inside marker:text-brass">
+              <li>Redesigned and automated the ground fluids checkout panel for Falcon 9 TEA-TEB igniter canisters from first principles.</li>
+              <li>Developed ground-up P&amp;IDs, evaluated component trades, challenged legacy requirements, integrated fluid instrumentation and software controls, and led design reviews.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Rocket Lab -->
+        <div class="relative pl-8 sm:pl-10">
+          <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-forest ring-4 ring-parchment"></span>
+          <div class="vellum-card rounded-2xl p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-display text-xl font-bold text-ink">Rocket Lab</h3>
+                <p class="text-sm font-semibold text-forest">Mechanical Engineering Intern — Space Vehicle Design &amp; Environmental Test</p>
+              </div>
+              <span class="font-mono text-xs px-3 py-1 rounded-full bg-parchmentDeep border border-hairline text-slateMuted w-fit">Feb – May 2026</span>
+            </div>
+            <ul class="space-y-1.5 text-sm sm:text-base text-slateMuted list-disc list-inside marker:text-forest">
+              <li>Responsible Engineer for the Flatellite EM Harness Torsion Test Fixture: designed, released 10+ machined drawings, passed IDR/CDR, fabricated M22759/44 harnesses, and built the -20°C to 80°C TVAC test matrix.</li>
+              <li>Led Solar Array Hinge isolation testing and Root Hinge Fixture redesign for SDA Lightning buses: proved individual hinge torque correlation within ~3% of paired P2P assemblies and released machined parts via Xometry.</li>
+              <li>Supported 20+ MIL-STD-810 vibration, 3-axis pendulum shock (up to 5,000 g SRS), and modal tap campaigns; served as responsible ME for Solar Array ATP / EM Wing Deployment shock testing and leak-proofed a vacuum chamber (50% → 5% atm) for 3.2 V battery qualification.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Berkeley STAR -->
+        <div class="relative pl-8 sm:pl-10">
+          <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-brass ring-4 ring-parchment"></span>
+          <div class="vellum-card rounded-2xl p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-display text-xl font-bold text-ink">Berkeley Space Technologies and Rocketry (STAR)</h3>
+                <p class="text-sm font-semibold text-rust">Injector Lead &amp; Propulsion Engineer</p>
+              </div>
+              <span class="font-mono text-xs px-3 py-1 rounded-full bg-parchmentDeep border border-hairline text-slateMuted w-fit">Aug 2023 – Present</span>
+            </div>
+            <ul class="space-y-1.5 text-sm sm:text-base text-slateMuted list-disc list-inside marker:text-rust">
+              <li>Led design, ANSYS Fluent CFD, 1-D thermal analysis, CNC fabrication, and cold-flow testing of an adjustable LOX/kerosene pintle injector for STAR's first regeneratively cooled liquid rocket engine.</li>
+              <li>Modified mobile fluid test stands for static flow validation, redesigned flight avionics housing for thermal/vibration margins, and supported desert pad cryogenic fueling operations.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- UC Berkeley -->
+        <div class="relative pl-8 sm:pl-10">
+          <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-steel ring-4 ring-parchment"></span>
+          <div class="vellum-card rounded-2xl p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-display text-xl font-bold text-ink">University of California, Berkeley</h3>
+                <p class="text-sm font-semibold text-forest">B.S. Mechanical Engineering · GPA: 3.5</p>
+              </div>
+              <span class="font-mono text-xs px-3 py-1 rounded-full bg-parchmentDeep border border-hairline text-slateMuted w-fit">2023 – May 2027</span>
+            </div>
+            <p class="text-sm sm:text-base text-slateMuted leading-relaxed">
+              <span class="font-semibold text-ink">Relevant Coursework:</span>
+              Fluid Mechanics, Heat Transfer, Turboprop Design, Feedback Controls &amp; Dynamics, Mechatronics Design, Intro to Robotics, Manufacturing &amp; Design, Solid Mechanics, Thermodynamics.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="brass-divider"></div></div>
+
+  <!-- ==================== TECHNICAL SKILLS SECTION ==================== -->
+  <section id="skills" class="py-16 sm:py-20 scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-brass font-semibold">Capabilities</p>
+        <h2 class="mt-1.5 font-display text-3xl sm:text-4xl font-bold text-ink">Technical Skills</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="vellum-card rounded-2xl p-6">
+          <h3 class="font-display text-base font-bold text-forest mb-4">CAD &amp; Mechanical Design</h3>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="skill-pill">Siemens NX (WAVE Geometry Linker)</span>
+            <span class="skill-pill">SolidWorks</span>
+            <span class="skill-pill">Fusion 360</span>
+            <span class="skill-pill">Onshape</span>
+            <span class="skill-pill">GD&amp;T &amp; Drawing Release</span>
+            <span class="skill-pill">Tolerance Stack-Up</span>
+            <span class="skill-pill">DFM</span>
+          </div>
+        </div>
+
+        <div class="vellum-card rounded-2xl p-6">
+          <h3 class="font-display text-base font-bold text-rust mb-4">Thermal &amp; Fluid Simulation</h3>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="skill-pill">ANSYS Fluent (CFD)</span>
+            <span class="skill-pill">ANSYS Thermal</span>
+            <span class="skill-pill">SolidWorks Simulation (FEA)</span>
+            <span class="skill-pill">1-D Heat Transfer</span>
+            <span class="skill-pill">CoolProp / Python Thermodynamics</span>
+          </div>
+        </div>
+
+        <div class="vellum-card rounded-2xl p-6">
+          <h3 class="font-display text-base font-bold text-steel mb-4">Robotics, Controls &amp; Software</h3>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="skill-pill">ROS 2</span>
+            <span class="skill-pill">Python (NumPy, SciPy, OpenCV, Skyfield)</span>
+            <span class="skill-pill">MATLAB &amp; Simulink</span>
+            <span class="skill-pill">C++ / Arduino (ESP32)</span>
+            <span class="skill-pill">Event-Driven State Machines</span>
+            <span class="skill-pill">PID Control</span>
+          </div>
+        </div>
+
+        <div class="vellum-card rounded-2xl p-6">
+          <h3 class="font-display text-base font-bold text-ink mb-4">Fabrication &amp; Testing</h3>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="skill-pill">CNC &amp; Manual Machining</span>
+            <span class="skill-pill">FDM 3D Printing (PETG/ABS)</span>
+            <span class="skill-pill">MIL-STD-810 Vibe / Shock / Tap Testing</span>
+            <span class="skill-pill">Vacuum &amp; Cold-Flow Testing</span>
+            <span class="skill-pill">Harness Assembly &amp; Soldering</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="brass-divider"></div></div>
+
+  <!-- ==================== ABOUT & CONTACT SECTION ==================== -->
+  <section id="about" class="py-16 sm:py-20 scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- About Column -->
+        <div class="lg:col-span-7 vellum-card rounded-2xl p-6 sm:p-8">
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-brass font-semibold">Profile</p>
+          <h2 class="mt-1.5 font-display text-3xl font-bold text-ink mb-6">About</h2>
+
+          <div class="flex flex-col sm:flex-row gap-6 items-start">
+            <div id="aboutPortraitMount" class="w-full sm:w-auto sm:max-w-[240px] shrink-0">
+              <!-- Populated by JS with tight natural-boundary portrait frame -->
+            </div>
+            <div class="space-y-4 text-sm sm:text-base text-slateMuted leading-relaxed">
+              <p>
+                I'm a Mechanical Engineering student at UC Berkeley (Class of 2027, originally from Los Angeles) focused on <strong class="text-ink font-semibold">propulsion and thermal-fluid systems</strong>, <strong class="text-ink font-semibold">mechanical hardware design</strong>, and <strong class="text-ink font-semibold">robotics &amp; mechatronics</strong>.
+              </p>
+              <p>
+                I thrive on end-to-end engineering ownership, taking hardware from first principles hand calcs and CFD/FEA through precision machining, instrumentation, and physical qualification testing.
+              </p>
+              <p class="font-serif text-base italic text-slateMuted/95 pt-1">
+                Outside of engineering, I love traveling, listening to Beach House, playing volleyball, reading, and beating my friends in a game of pool.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Column -->
+        <div id="contact" class="lg:col-span-5 vellum-card rounded-2xl p-6 sm:p-8 scroll-mt-20">
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-brass font-semibold">Contact</p>
+          <h2 class="mt-1.5 font-display text-3xl font-bold text-ink">Get in Touch</h2>
+          <p class="mt-2 font-serif text-lg text-slateMuted">
+            Always open to discussing engineering!
+          </p>
+
+          <div class="mt-6 space-y-3">
+            <div class="px-4 py-3 rounded-xl bg-parchment border border-hairline flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slateMuted">Location</span>
+              <span class="font-mono text-xs text-ink font-medium">Berkeley &amp; Los Angeles, CA</span>
+            </div>
+
+            <button id="copyEmailBtn" type="button" class="w-full text-left px-4 py-3.5 rounded-xl bg-parchment border border-hairline hover:border-brass transition-colors flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slateMuted">Email (Click to Copy)</div>
+                <div class="font-mono text-xs text-ink font-semibold mt-0.5">aidanwjones@berkeley.edu</div>
+              </div>
+              <svg class="w-4 h-4 text-brass shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            </button>
+
+            <a href="tel:+13235592778" class="block px-4 py-3.5 rounded-xl bg-parchment border border-hairline hover:border-brass transition-colors">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slateMuted">Phone</div>
+              <div class="font-mono text-xs text-ink font-semibold mt-0.5">(323) 559-2778</div>
+            </a>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <a href="https://www.linkedin.com/in/aidanjones7/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-forest text-vellum text-xs font-semibold hover:bg-forestHover transition-colors">
+                <span>LinkedIn</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+              <a href="https://zacharymcmullan.github.io/106aFinal/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-vellum border border-brass/70 text-ink text-xs font-semibold hover:bg-parchmentDeep/60 transition-colors">
+                <span>Project Sunflower</span>
+                <svg class="w-3.5 h-3.5 text-brass" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-hairline py-8 bg-parchmentDeep/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slateMuted">
+      <p>© 2027 Aidan Jones · Mechanical Engineering Portfolio</p>
+      <a href="#top" class="font-medium hover:text-forest transition-colors">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- ==================== CASE STUDY MODAL (z-[9999]) ==================== -->
+  <div id="projectModal" class="fixed inset-0 z-[9999] hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="modalBackdrop" class="modal-backdrop fixed inset-0 bg-ink/70 backdrop-blur-sm opacity-0"></div>
+    <div class="fixed inset-0 z-10 flex items-center justify-center p-4 sm:p-6 pointer-events-none">
+      <div id="modalPanel" class="modal-panel pointer-events-auto relative w-full max-w-4xl max-h-[calc(100dvh-2.5rem)] flex flex-col rounded-xl vellum-card shadow-2xl overflow-hidden opacity-0 scale-95">
+        <!-- Pinned Header -->
+        <div class="shrink-0 flex items-start justify-between gap-4 px-6 py-5 bg-parchment border-b border-hairline">
+          <div class="min-w-0">
+            <div id="modalTags" class="flex flex-wrap gap-2 mb-2"></div>
+            <h3 id="modalTitle" class="font-display text-2xl sm:text-3xl font-bold text-ink leading-tight"></h3>
+            <p id="modalMeta" class="mt-1 text-xs font-medium text-slateMuted"></p>
+          </div>
+          <button id="closeModalBtn" aria-label="Close Case Study" class="p-2 rounded-lg bg-vellum border border-hairline text-slateMuted hover:text-ink hover:border-brass transition-colors shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Scrollable Body -->
+        <div id="modalBody" class="flex-1 min-h-0 overflow-y-auto p-6 sm:p-8 space-y-7">
+          <div>
+            <h4 class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slateMuted mb-2.5">Key Specifications &amp; Metrics</h4>
+            <div id="modalMetrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+          </div>
+
+          <div id="modalLinkWrapper" class="hidden"></div>
+
+          <div>
+            <h4 class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slateMuted mb-3">Project Photos &amp; CAD</h4>
+            <!-- Flex-wrap gallery so portrait and landscape images sit at true proportions -->
+            <div id="modalGallery" class="flex flex-wrap items-start justify-center gap-6"></div>
+          </div>
+
+          <div id="modalSections" class="space-y-5"></div>
+
+          <div>
+            <h4 class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slateMuted mb-2.5">Tools &amp; Hardware</h4>
+            <div id="modalStack" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PORTFOLIO PHOTO MANAGER DRAWER (z-[9999]) ==================== -->
+  <div id="photoDrawer" class="fixed inset-0 z-[9999] hidden" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div id="photoDrawerBackdrop" class="fixed inset-0 bg-ink/55 backdrop-blur-sm"></div>
+    <div class="fixed inset-y-0 right-0 z-10 w-full max-w-md max-h-[100dvh] bg-vellum border-l border-hairline shadow-2xl flex flex-col overflow-hidden">
+      <div class="shrink-0 px-5 py-4 border-b border-hairline flex items-center justify-between bg-parchment">
+        <div>
+          <h3 id="drawerTitle" class="font-display text-lg font-bold text-ink">Portfolio Photo Manager</h3>
+          <p class="text-xs text-slateMuted">Preview exported PDF images &amp; verify exact filenames.</p>
+        </div>
+        <button id="closePhotoDrawerBtn" aria-label="Close Photo Manager" class="p-1.5 rounded-lg border border-hairline bg-vellum text-slateMuted hover:text-ink">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="shrink-0 p-5 border-b border-hairline space-y-3 bg-parchmentDeep/35">
+        <label class="flex flex-col items-center justify-center p-4 rounded-xl border-2 border-dashed border-brass/60 bg-vellum hover:bg-parchment cursor-pointer transition-colors text-center">
+          <svg class="w-5 h-5 text-brass mb-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          <span class="text-xs font-semibold text-ink">Bulk Match Multiple Files</span>
+          <span class="text-[11px] text-slateMuted mt-0.5">Auto-matches filenames (e.g., <code class="font-mono">pintle-cold-flow.jpg</code>)</span>
+          <input id="batchPhotoInput" type="file" accept="image/*" multiple class="hidden" />
+        </label>
+
+        <label class="flex items-center justify-between text-xs text-ink cursor-pointer select-none pt-1">
+          <span class="font-medium">Hide empty photo frames</span>
+          <input id="hideEmptyToggle" type="checkbox" class="w-4 h-4 accent-forest rounded" />
+        </label>
+      </div>
+
+      <div id="photoChecklist" class="flex-1 min-h-0 overflow-y-auto p-5 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ==================== FULL-SIZE IMAGE LIGHTBOX (z-[10000]) ==================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-[10000] hidden" role="dialog" aria-modal="true" aria-label="Full-size image viewer">
+    <div id="lightboxBackdrop" class="fixed inset-0 bg-ink/85 backdrop-blur-sm"></div>
+    <div class="fixed inset-0 z-10 flex flex-col items-center justify-center p-4 sm:p-8 pointer-events-none">
+      <div class="pointer-events-auto relative flex flex-col items-center max-w-full">
+        <button id="closeLightboxBtn" aria-label="Close Full-Size Image" class="self-end mb-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-vellum/95 border border-hairline text-ink text-xs font-semibold hover:border-brass transition-colors shadow-lg">
+          <span>Close</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <div class="inline-block w-fit max-w-full p-2 bg-[#FCF9F1] border border-[#B5852A]/60 rounded-sm shadow-2xl">
+          <img id="lightboxImg" src="" alt="" class="block w-auto h-auto max-w-[92vw] max-h-[82vh]" />
+        </div>
+        <p id="lightboxCaption" class="mt-3 text-xs font-mono text-parchment/90 text-center max-w-2xl"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[10001] pointer-events-none opacity-0 translate-y-3 transition-all duration-200 px-4 py-3 rounded-xl bg-forest text-vellum text-xs font-semibold shadow-xl">
+    <span id="toastMessage">Email copied to clipboard</span>
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    // Uniform styling for skill pills
+    document.querySelectorAll('.skill-pill').forEach(el => {
+      el.className = 'px-2.5 py-1.5 rounded-lg bg-parchment border border-hairline text-ink font-medium leading-snug';
+    });
+
+    const TAG_STYLES = {
+      'Propulsion': 'bg-propBg text-rust border-rust/25',
+      'Mechanical Design': 'bg-mechBg text-forest border-forest/25',
+      'Robotics': 'bg-roboBg text-steel border-steel/25',
+    };
+
+    // Runtime stores for attached local files and natural pixel dimensions
+    const attachedPhotos = {};
+    const loadedDimensions = {};
+
+    // All 23 expected photo slots mapped to Aidan's PDFs
+    const PHOTO_SLOTS = [
+      { group: 'Adjustable Liquid Rocket Pintle Injector', path: 'images/pintle-cold-flow.jpg', source: 'Cold-Flow Spray Test, low psi' },
+      { group: 'Adjustable Liquid Rocket Pintle Injector', path: 'images/pintle-cad-section.jpg', source: 'Cross Section CAD of Integrated Pintle Injector' },
+      { group: 'Adjustable Liquid Rocket Pintle Injector', path: 'images/pintle-ansys-cfd.jpg', source: 'Ansys Fluent Velocity CFD' },
+
+      { group: 'EM Harness Torsion Test Fixture (Flatellite)', path: 'images/torsion-rig-built.jpg', source: 'Built Fixture Ready for Test' },
+      { group: 'EM Harness Torsion Test Fixture (Flatellite)', path: 'images/torsion-machined-parts.jpg', source: 'CAD Integration with Boundary Conditions' },
+      { group: 'EM Harness Torsion Test Fixture (Flatellite)', path: 'images/torsion-clamp-cad.jpg', source: 'Custom 3-Piece Shaft Collar' },
+
+      { group: 'Solar Array Hinge Test Development & Root Hinge Fixture Redesign', path: 'images/hinge-fixture-cad.jpg', source: 'Parasitic Torque Analysis per Test' },
+      { group: 'Solar Array Hinge Test Development & Root Hinge Fixture Redesign', path: 'images/hinge-torque-overlay.jpg', source: 'Dummy-Hinge Isolation & Torque Profile Overlay' },
+
+      { group: 'Project Sunflower', path: 'images/sunflower-mount.jpg', source: 'Laser Mount Final CAD Assembly' },
+      { group: 'Project Sunflower', path: 'images/sunflower-perception.jpg', source: 'Mount Integration onto UR7e' },
+
+      { group: 'Autonomous Trolling Motor Station Keeping Retrofit', path: 'images/trolling-prototype.jpg', source: 'Physical Prototype' },
+      { group: 'Autonomous Trolling Motor Station Keeping Retrofit', path: 'images/trolling-gearbox-cad.jpg', source: 'Control Box Exploded View' },
+
+      { group: 'Spacecraft Vehicle Environmental & Mechanical Testing', path: 'images/rl-em-wing-test.jpg', source: 'Cleanroom EM Wing Deployment Shock Test' },
+      { group: 'Spacecraft Vehicle Environmental & Mechanical Testing', path: 'images/rl-battery-vac.jpg', source: 'Refurbished Battery Vacuum Chamber Test' },
+      { group: 'Spacecraft Vehicle Environmental & Mechanical Testing', path: 'images/rl-shock-vibe.jpg', source: 'Pendulum Shock Test Rig' },
+
+      { group: 'Additional Projects', path: 'images/regen-diagram.jpg', source: 'Cooling Cycle Diagram' },
+      { group: 'Additional Projects', path: 'images/kfc-hardware.jpg', source: 'Four Assembled KFC Modules' },
+      { group: 'Additional Projects', path: 'images/kfc-cad.jpg', source: 'Main Server Enclosure CAD' },
+      { group: 'Additional Projects', path: 'images/star-test-stand.jpg', source: 'Fluid Test Stand' },
+      { group: 'Additional Projects', path: 'images/star-pad-ops.jpg', source: 'Pad Integration & Launch Ops' },
+      { group: 'Additional Projects', path: 'images/gimbal-prototype.jpg', source: 'Built Prototype' },
+      { group: 'Additional Projects', path: 'images/wind-turbine.jpg', source: 'CAD Assembly' },
+
+      { group: 'About Portrait', path: 'images/aidan-portrait.jpg', source: 'Portfolio PDF p.1 or p.3 — Portrait Headshot' },
+    ];
+
+    // All 12 Projects (6 Flagship + 6 Additional)
+    const PROJECTS = [
+      // ==================== 6 FLAGSHIP PROJECTS ====================
+      {
+        id: 'pintle-injector',
+        flagship: true,
+        tags: ['Propulsion', 'Mechanical Design'],
+        title: 'Adjustable Liquid Rocket Pintle Injector',
+        role: 'Injector Lead & Responsible Engineer',
+        org: 'UC Berkeley STAR',
+        dates: 'Aug 2024 – May 2025',
+        summary: 'Led end-to-end design, Ansys Fluent CFD, 1-D thermal/structural analysis, CNC fabrication, and cold-flow testing of an adjustable LOX/kerosene pintle injector for STAR’s first regeneratively cooled liquid rocket engine.',
+        metrics: [
+          { label: 'Mixture Ratio', value: 'O/F 2.36 (LOX/RP-1)' },
+          { label: 'Spray Angle', value: '~60° ±5°' },
+          { label: 'Tip Heat Flux', value: '3.1 MW/m²' },
+          { label: 'Cold-Flow Re / Cd', value: '10.5k–13.6k / 0.17–0.24' },
+        ],
+        photos: [
+          { path: 'images/pintle-cold-flow.jpg', source: 'Cold-Flow Spray Test, low psi' },
+          { path: 'images/pintle-cad-section.jpg', source: 'Cross Section CAD of Integrated Pintle Injector' },
+          { path: 'images/pintle-ansys-cfd.jpg', source: 'Ansys Fluent Velocity CFD' },
+        ],
+        overview: 'Developed an adjustable bipropellant pintle injector for Berkeley STAR’s second liquid rocket engine and first regeneratively cooled engine, engineered for repeatable atomization, cryogenic LOX durability, and high heat flux survival.',
+        analysis: 'Iterated from a complex dual-annulus architecture to a simplified radial orifice + kerosene annulus design using a C18150 copper tip (1358 K melt, ~901 K surface, ΔT 20 K) and stainless steel housing. Conducted Ansys R2 CFD and 1-D thermal/pressure hand calculations predicting ~60° ±5° spray angle, 0.25 MPa pressure drop, and Re > 4,000 turbulence.',
+        validation: 'Executed water cold flow test campaigns (Re 10,452–13,557; Cd 0.167–0.244), reaming orifices to tune ΔP and Cd coefficients while confirming spray cone geometry against CFD predictions for hot fire readiness.',
+        stack: ['SolidWorks', 'Ansys Fluent', '1-D Heat Transfer', 'C18150 Copper & SS', 'CNC Machining', 'Cold Flow Testing'],
+      },
+      {
+        id: 'em-torsion-fixture',
+        flagship: true,
+        tags: ['Mechanical Design'],
+        title: 'EM Harness Torsion Test Fixture (Flatellite)',
+        role: 'Responsible Engineer',
+        org: 'Rocket Lab (Space Vehicle Design)',
+        dates: 'Feb – May 2026',
+        summary: 'Designed, released 10+ machined drawings, fabricated, and assembled a harness agnostic vertical torsion rig to characterize SADA wire harness frictional torque and stiffness across -20°C to 80°C TVAC limits.',
+        metrics: [
+          { label: 'Harness Length', value: '902.6 mm Free / 1004.2 mm Max' },
+          { label: 'Thermal Range', value: '-20°C to 80°C TVAC' },
+          { label: 'Released Parts', value: '10+ Machined Drawings' },
+          { label: 'Clamp Range', value: '0.4"–1.6" (Rev B: 0" Min)' },
+        ],
+        photos: [
+          { path: 'images/torsion-rig-built.jpg', source: 'Built Fixture Ready for Test' },
+          { path: 'images/torsion-machined-parts.jpg', source: 'CAD Integration with Boundary Conditions' },
+          { path: 'images/torsion-clamp-cad.jpg', source: 'Custom 3-Piece Shaft Collar' },
+        ],
+        overview: 'Owned end-to-end mechanical design, IDR/CDR reviews, procurement, and test matrix development for a vertical harness torsion fixture characterizing Solar Array Drive Assembly (SADA) harness stiffness for the Flatellite bus.',
+        analysis: 'Engineered an 8020 aluminum frame with a properly constrained linear guide rail carriage, Futek TRD305 torque sensor (30 Nm max) + Maxon DCX16 motor (36V, 2 deg/s constant rate), 25 lb base load cell on a self-centering slotted plate, custom 3-piece shaft collar clamps lined with fluorosilicone, and M6 bolt shear calculations (0.06–0.13% shear strength).',
+        validation: 'Assembled and aligned all machined hardware, fabricated flight-like M22759/44 12/14/18 AWG (~60-wire) harnesses with wax lacing cord, and established the full ambient/hot/cold test matrix and COTS BOM for ongoing and future bus programs.',
+        stack: ['Siemens NX', 'GD&T & Tolerance Stack', 'Futek TRD305', 'Maxon DCX16', '8020 & CNC Aluminum', 'M22759/44 Harnesses'],
+      },
+      {
+        id: 'hinge-testing',
+        flagship: true,
+        tags: ['Mechanical Design'],
+        title: 'Solar Array Hinge Test Development & Root Hinge Fixture Redesign',
+        role: 'Mechanical Engineering Intern',
+        org: 'Rocket Lab (Space Vehicle Design)',
+        dates: 'Feb – May 2026',
+        summary: 'Standalone solar array hinge characterization and fixture redesign proving individual hinge torque isolation within ~3% of paired P2P assemblies and eliminating unnecessary parasitic torque.',
+        metrics: [
+          { label: 'Individual vs. P2P', value: '~3% Correlation' },
+          { label: 'Min Torque Margin', value: '≥100% (2:1)' },
+          { label: 'Precision Stops', value: '18° – 90° Travel' },
+          { label: 'Xometry Release', value: '5 Machined Parts' },
+        ],
+        photos: [
+          { path: 'images/hinge-fixture-cad.jpg', source: 'Parasitic Torque Analysis per Test' },
+          { path: 'images/hinge-torque-overlay.jpg', source: 'Dummy-Hinge Isolation & Torque Profile Overlay' },
+        ],
+        overview: 'Investigated and resolved fixture-induced parasitic torque and testing bottlenecks for SDA Lightning solar array hinges, developing a validated methodology to test hinges individually rather than only as Panel-to-Panel (P2P) pairs.',
+        analysis: 'Developed a stripped "Dummy Hinge" (spherical bearing only) isolation method to test Dual-Spring and Damper-Spring hinges individually. Mathematically modeled spring torque (T = kθ, 90° preload) and damper resistance (T = −cω) to isolate parasitic torque, and executed swapped-position P2P matrices proving hinge order relative to the motor had negligible impact.',
+        validation: 'Demonstrated that summed individual hinge profiles predict paired P2P performance within ~3%. Redesigned the Root Hinge Test Fixture, eliminating breadboard misalignment and the double-shear rod, consolidating into a single minimized baseplate, revising hard stops for exact 18°–90° travel, redesigning the torque sensor adapter, and releasing machined drawings to Xometry.',
+        stack: ['Siemens NX', 'GD&T & Drawings', 'Parasitic Torque Analysis', 'Dummy Hinge Isolation', 'Fixture Redesign', 'Xometry Procurement'],
+      },
+      {
+        id: 'spacex-igniter-checkout',
+        flagship: true,
+        tags: ['Propulsion', 'Mechanical Design'],
+        title: 'Falcon 9 Igniter Fluids Checkout Redesign & Automation',
+        role: 'Launch Engineering Intern (Ops & Automation / Falcon Integration West)',
+        org: 'SpaceX',
+        dates: 'May – July 2026',
+        summary: 'Led first principles mechanical redesign and automation of the ground fluids checkout panel for Falcon 9 TEA-TEB igniter canisters, developing ground-up P&IDs, hardware trades, and integrated control software.',
+        metrics: [
+          { label: 'Vehicle System', value: 'Falcon 9 TEA-TEB' },
+          { label: 'Architecture', value: 'Ground-Up P&IDs' },
+          { label: 'Scope', value: 'Automated Fluids Panel' },
+          { label: 'Site', value: 'Vandenberg Launch Ops' },
+        ],
+        proprietary: true,
+        photos: [],
+        overview: 'Worked on the Ops and Automation team for Falcon 9 at Vandenberg, applying first principles engineering to redesign and automate the ground fluids checkout system for igniter fluid canisters.',
+        analysis: 'Developed P&IDs from the ground up, investigated component and valve trades, questioned legacy operational requirements, and coordinated mechanical panel architecture with instrumentation and automated software control.',
+        validation: 'Led formal engineering design reviews and integrated fluids hardware to improve repeatability and turnaround efficiency for launch operations.',
+        stack: ['P&IDs & Fluid Systems', 'Automation & Controls', 'First-Principles Design', 'Hardware Trades', 'Design Reviews'],
+      },
+      {
+        id: 'project-sunflower',
+        flagship: true,
+        tags: ['Robotics', 'Mechanical Design'],
+        title: 'Project Sunflower: Autonomous Starlink Optical Ground Station',
+        role: 'Mechanical & Hardware Lead',
+        org: 'UC Berkeley EECS/MechE 106A',
+        dates: 'October - December 2026',
+        summary: 'UR7e robotic arm with custom mounted laser turret tracking live Starlink satellites at 20 Hz without Wi-Fi, featuring cloud obstruction detection and autonomous ≥25° handoff.',
+        metrics: [
+          { label: 'Tracking Rate', value: '20 Hz Orbital Loop' },
+          { label: 'UR7e Workspace', value: 'Pan 0–180° / El 50–82°' },
+          { label: 'Cloud Handoff', value: '≥25° Backup Slew' },
+          { label: 'Ephemeris', value: 'Offline CelesTrak + Skyfield' },
+        ],
+        externalLink: {
+          label: 'Visit Project Sunflower Website ↗',
+          url: 'https://zacharymcmullan.github.io/106aFinal/',
+        },
+        photos: [
+          { path: 'images/sunflower-mount.jpg', source: 'Laser Mount Final CAD Assembly' },
+          { path: 'images/sunflower-perception.jpg', source: 'Mount Integration onto UR7e' },
+        ],
+        overview: 'Built a 2-DOF robotic optical ground station demonstrator on a Universal Robots UR7e arm that tracks live LEO Starlink satellites overhead and smoothly hands off to a clear backup satellite when obstructed.',
+        analysis: 'Implemented a decoupled ROS 2 architecture, owned requirements, hardware acquisition, CAD design, structural verification, and iteration of the rigid 3D printed UR7e gripper laser mount.',
+        validation: 'Demonstrated live 20 Hz orbital tracking and real time 3D cloud obstruction avoidance without live API dependency.',
+        stack: ['ROS 2', 'Python & Skyfield', 'UR7e Kinematics', 'Intel RealSense D435i', 'OpenCV & RViz', '3D-Printed CAD Mount'],
+      },
+      {
+        id: 'trolling-motor',
+        flagship: true,
+        tags: ['Robotics', 'Mechanical Design'],
+        title: 'Trolling Motor Station Keeping',
+        role: 'Mechatronics & Mechanical Lead',
+        org: 'UC Berkeley ME 102B Capstone',
+        dates: 'September - December 2026',
+        summary: 'Low-cost ($231.05 BOM vs. $1.5k–$4k commercial) closed-loop station-keeping retrofit for a 12V trolling motor featuring an ESP32 event-driven state machine, 71:13 PETG steering gearbox, and ESC throttle control.',
+        metrics: [
+          { label: 'Total BOM Cost', value: '$231.05 (vs. $1.5k–$4k)' },
+          { label: 'Gear Reduction', value: '71:13 (5.462:1) PETG' },
+          { label: 'Steering Spec', value: '0.330°/Step · 3.22 N·m' },
+          { label: 'Safety Limit', value: '±180° Cable Protection' },
+        ],
+        photos: [
+          { path: 'images/trolling-prototype.jpg', source: 'Physical Prototype' },
+          { path: 'images/trolling-gearbox-cad.jpg', source: 'Control Box Exploded View' },
+        ],
+        overview: 'Engineered a modular, budgeted GPS station keeping that mounts onto a standard 12V brushed trolling motor.',
+        analysis: 'Designed the custom 3D-printed PETG control enclosure and 71:13 spur gear steering transmission (5 mm stainless shaft, flanged sleeve bearings, flexible coupling) driven by a stepper via Pololu DRV8825. Programmed an Adafruit ESP32 Feather V2 running concurrent event-driven state machines for throttle (3 s neutral arming, 500 ms reversal pause) and ramped steering with IEC 60529 IPX4/IPX5/IPX7 targets and GPS magnetometer provisions.',
+        validation: 'Concurrent ESC throttle arming/fault shutdown, smooth ±180° geared steering actuation with ample torque margin, and full event-driven state machine execution.',
+        stack: ['ESP32 Feather V2 (C++)', 'Event-Driven State Machine', 'NEMA 17 & DRV8825', '50 Hz PWM ESC', 'PETG Gearbox CAD', 'GPS & Magnetometer'],
+      },
+
+      // ==================== 6 ADDITIONAL PROJECTS ====================
+      {
+        id: 'vehicle-env-testing',
+        flagship: false,
+        tags: ['Mechanical Design'],
+        title: 'Spacecraft Environmental & Mechanical Testing',
+        role: 'Mechanical Engineering Intern',
+        org: 'Rocket Lab (Space Vehicle Design)',
+        dates: 'Feb – May 2026',
+        summary: 'Hands-on development and qualification testing across Rocket Lab Space Systems: Solar Array ATP / EM Wing deployment shock, battery vacuum chamber qualification, and 20+ MIL-STD-810 vibe/shock/tap campaigns.',
+        metrics: [
+          { label: 'Qual Campaigns', value: '20+ MIL-STD-810' },
+          { label: 'EM Wing Shock', value: '~60 g Measured' },
+          { label: 'Battery Vacuum', value: '50% → 5% atm' },
+          { label: 'Pendulum Shock', value: '5,000 g SRS' },
+        ],
+        photos: [
+          { path: 'images/rl-em-wing-test.jpg', source: 'Cleanroom EM Wing Deployment Shock Test' },
+          { path: 'images/rl-battery-vac.jpg', source: 'Refurbished Battery Vacuum Chamber Test' },
+          { path: 'images/rl-shock-vibe.jpg', source: 'Pendulum Shock Test Rig' },
+        ],
+        overview: 'Executed vehicle and component environmental qualification testing across Rocket Lab Space Systems hardware, completely distinct from solar array hinge test development.',
+        analysis: 'Served as responsible mechanical engineer for Solar Array ATP & EM Wing Deployment Shock testing (RSA Tiger Team), configuring accelerometers and DAQ and measuring ~60 g vs. 100+ g expected during HDRM deployment. Authored safety/test procedures (VAC Battery Test.pptx) and refurbished/leak-proofed a decommissioned USA-VO-09 thermal chamber with a Chemvak V400 pump, dropping pressure from 50% atm to 5% atm for a 3-hour vacuum survival qualification of 3.2V cells prior to TVAC.',
+        validation: 'Supported 20+ MIL-STD-810 campaigns including Sine/Random Vibe, Resonance Search, and Quasi-Static Loading (LOXSAT, Pantograph, OneWeb SolAero Sine Burst, GPS, BCR); 3-axis Pendulum Shock (SAU, GPS, Interposer, BCR); Modal Tap Testing (Space Systems & Archimedes Impeller); and supported an Instron 68FM-300 tensile machine business proposal.',
+        stack: ['MIL-STD-810', 'Sine & Random Vibe', '5,000 g Pendulum Shock', 'Modal Tap Testing', 'Vacuum Qualification', 'DAQ & Accelerometers'],
+      },
+      {
+        id: 'regen-cooling',
+        flagship: false,
+        tags: ['Propulsion'],
+        title: 'Regenerative Cooling Thermodynamic Analysis',
+        role: 'Propulsion & Thermal Analyst',
+        org: 'UC Berkeley',
+        dates: 'Nov – Dec 2024',
+        summary: 'Iterative Python + CoolProp thermodynamic cycle solver sweeping 50+ pressure points to maintain zero coolant vapor quality while comparing candidate liquid rocket fuels.',
+        metrics: [
+          { label: 'Pressure Sweep', value: '50+ Iterations' },
+          { label: 'Solver', value: 'Python + CoolProp' },
+          { label: 'Coolant Target', value: 'Quality = 0' },
+        ],
+        photos: [
+          { path: 'images/regen-diagram.jpg', source: 'Cooling Cycle Diagram' },
+        ],
+        overview: 'Built an iterative thermodynamic model to evaluate regenerative cooling strategies and compare candidate liquid rocket fuels.',
+        analysis: 'Used CoolProp (PropsSI) in Python to model pump compression, regenerative cooling channel heat addition, boiling margins, combustion efficiency, and nozzle velocity across 50+ pressure iterations.',
+        validation: 'Converged on operating pressures that keep coolant subcooled and established a reusable multi-fuel trade model for combustion chamber design.',
+        stack: ['Python', 'CoolProp (PropsSI)', 'Thermodynamics', 'Heat Transfer'],
+      },
+      {
+        id: 'kfc-iot',
+        flagship: false,
+        tags: ['Robotics', 'Mechanical Design'],
+        title: 'Kitchen Flow Control (KFC): Networked IoT System',
+        role: 'Hardware & Embedded Engineer',
+        org: 'UC Berkeley ME 100',
+        dates: 'Feb – June 2025',
+        summary: '4-node ESP32 ESP-NOW wireless network with ultrasonic door collision alarms (~2 m range), HX711 load-cell dish bin monitor (3 kg threshold), and central OLED logging server in 3D printed enclosures.',
+        metrics: [
+          { label: 'Network', value: '4 ESP32 Nodes' },
+          { label: 'Ultrasonic', value: '~2 m Range' },
+          { label: 'Load Cell', value: '3 kg Calibrated' },
+        ],
+        photos: [
+          { path: 'images/kfc-hardware.jpg', source: 'Four Assembled KFC Modules' },
+          { path: 'images/kfc-cad.jpg', source: 'Main Server Enclosure CAD' },
+        ],
+        overview: 'Developed an affordable, scalable 4-node ESP32 commercial kitchen automation network replacing unreliable verbal warnings with automated audio alerts and event logging.',
+        analysis: 'Built dual ultrasonic door collision alarms with differentiated op-amp buzzers, an HX711 load cell dish bin weight monitor, and a central OLED server logging timestamped response metrics inside custom 3D printed enclosures.',
+        validation: 'Calibrated mounting stability and sensor thresholds in a simulated kitchen environment, confirming ~2 m motion detection, 3 kg weight alerts, and real time event logging.',
+        stack: ['ESP32', 'ESP-NOW', 'Ultrasonic Sensors', 'HX711 Load Cell', '3D-Printed Enclosures'],
+      },
+      {
+        id: 'star-test-stand',
+        flagship: false,
+        tags: ['Propulsion', 'Mechanical Design'],
+        title: 'Fluid Test Stand & Liquid Rocketry Propulsion Hardware',
+        role: 'Propulsion Subteam Engineer',
+        org: 'UC Berkeley STAR',
+        dates: 'Aug 2023 – August 2025',
+        summary: 'Mobile static pressure and flow test stand with flow instrumentation and manifold routing, plus avionics thermal/vibration enclosure redesign and pad cryogenic fueling operations.',
+        metrics: [
+          { label: 'Capability', value: 'Static Flow & Pressure' },
+          { label: 'Analysis', value: 'Avionics Thermal/Vibe' },
+          { label: 'Operations', value: 'Cryogenic Pad Ops' },
+        ],
+        photos: [
+          { path: 'images/star-test-stand.jpg', source: 'Fluid Test Stand' },
+          { path: 'images/star-pad-ops.jpg', source: 'Pad Integration & Launch Ops' },
+        ],
+        overview: 'Designed and modified a mobile liquid rocket fluid test stand and flight propulsion hardware for Berkeley STAR.',
+        analysis: 'Integrated fuel/oxidizer manifolds, valve routing, and sensors with structural load calculations; redesigned the flight avionics enclosure for thermal/vibration survival and strengthened electrical quick disconnect reliability via FEA and testing.',
+        validation: 'Supported repeatable static flow validation and desert launch pad cryogenic fueling operations for vehicle tanks.',
+        stack: ['Fluid Manifolds', 'DAQ Sensors', 'CFD & FEA', 'Cryogenic Pad Ops'],
+      },
+      {
+        id: 'phone-gimbal',
+        flagship: false,
+        tags: ['Mechanical Design', 'Robotics'],
+        title: '3-Axis Handheld Phone Gimbal',
+        role: 'Mechanical Design Engineer',
+        org: 'UC Berkeley',
+        dates: 'Jan – May 2025',
+        summary: 'Ergonomic low cost 3-DOF (yaw/pitch/roll) FDM 3D printed smartphone gimbal designed in SolidWorks with servo actuation, passive tilt torque balancing, and structural arm/clamp optimization.',
+        metrics: [
+          { label: 'Stabilization', value: '3-DOF Yaw/Pitch/Roll' },
+          { label: 'Fabrication', value: 'FDM 3D-Printed Frame' },
+          { label: 'Balancing', value: 'Passive Tilt Balance' },
+        ],
+        photos: [
+          { path: 'images/gimbal-prototype.jpg', source: 'Built Prototype' },
+        ],
+        overview: 'Designed and prototyped an ergonomic, low cost 3-axis smartphone gimbal prioritizing portability, grip comfort, and rotational control.',
+        analysis: 'Led SolidWorks redesigns of the motor arms, electronics enclosure, and spring loaded phone clamp, integrating servo actuation and passive tilt torque balancing.',
+        validation: 'Validated yaw, pitch, and roll stabilization mechanisms in user testing and documented brushless motor and compact PCB upgrades.',
+        stack: ['SolidWorks', 'FDM 3D Printing', 'Servo Actuation', 'Ergonomic Design'],
+      },
+      {
+        id: 'wind-turbine',
+        flagship: false,
+        tags: ['Mechanical Design'],
+        title: '3D-Printed Wind Turbine',
+        role: 'Structural & Aero Engineer',
+        org: 'UC Berkeley',
+        dates: 'Feb – May 2024',
+        summary: '3-blade twisted airfoil ABS 3D printed wind turbine designed in SolidWorks and optimized via FEA for angle of attack and minimal tip deflection (1.1 mm max under 10 N load).',
+        metrics: [
+          { label: 'Max Deflection', value: '1.1 mm @ 10 N' },
+          { label: 'Fabrication', value: 'ABS 3D-Printed Blades' },
+          { label: 'Analysis', value: 'SolidWorks FEA' },
+        ],
+        photos: [
+          { path: 'images/wind-turbine.jpg', source: 'CAD Assembly' },
+        ],
+        overview: 'Collaborated with a 6 person team to design, simulate, ABS 3D print, and wind test a 3-blade twisted airfoil wind turbine.',
+        analysis: 'Modeled the rotor blades (~30° base twist, 25°–35° AoA) and tower in SolidWorks, running FEA stress and displacement simulations to limit tip deflection to 1.1 mm under a 10 N load.',
+        validation: 'Validated aerodynamic efficiency and structural integrity through wind tunnel testing and post test angle-of-attack optimization.',
+        stack: ['SolidWorks', 'SolidWorks FEA', 'ABS 3D Printing', 'Aerodynamics'],
+      },
+    ];
+
+    // ==================== ADAPTIVE NATURAL-BOUNDARY PHOTO RENDERER ====================
+    function createAdaptivePhotoHtml(photo, options = {}) {
+      const {
+        maxHeightClass = 'max-h-[340px]',
+        zoomable = false,
+        showCaption = false,
+      } = options;
+
+      const src = attachedPhotos[photo.path] || photo.path;
+      const zoomClasses = zoomable ? 'cursor-zoom-in hover:opacity-95 transition-opacity' : '';
+      const escapedSource = photo.source.replace(/"/g, '&quot;');
+
+      return `
+        <figure class="photo-slot-root flex flex-col items-center w-full" data-photo-path="${photo.path}">
+          <!-- Tight shrink-wrapping border frame (hidden until image successfully loads) -->
+          <div class="photo-frame hidden flex justify-center w-full">
+            <div class="inline-block w-fit max-w-full p-1.5 bg-[#FCF9F1] border border-[#B5852A]/50 rounded-sm shadow-sm">
+              <img
+                src="${src}"
+                alt="${escapedSource}"
+                data-photo-path="${photo.path}"
+                data-zoomable="${zoomable ? 'true' : 'false'}"
+                data-caption="${escapedSource}"
+                class="adaptive-img block w-auto h-auto max-w-full ${maxHeightClass} ${zoomClasses}"
+              />
+            </div>
+          </div>
+
+          <!-- Caption placed OUTSIDE and BELOW the tight w-fit border so narrow vertical photos stay tightly framed -->
+          ${showCaption ? `
+            <figcaption class="photo-caption hidden mt-2 text-center font-mono text-[11px] text-slateMuted leading-snug max-w-[340px]">
+              ${photo.source}
+            </figcaption>
+          ` : ''}
+
+          <!-- Compact placeholder shown only when image is missing/unloaded -->
+          <div class="photo-placeholder empty-photo-slot w-full rounded-xl p-4 flex flex-col items-center justify-center text-center">
+            <span class="font-mono text-[10px] uppercase tracking-widest text-brass font-semibold">PDF Photo Slot</span>
+            <p class="mt-1 text-xs font-semibold text-ink leading-snug max-w-[300px]">${photo.source}</p>
+            <code class="mt-1.5 px-2 py-0.5 rounded bg-vellum border border-hairline font-mono text-[10px] text-slateMuted">${photo.path}</code>
+            <label class="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-vellum border border-brass/70 text-ink text-[11px] font-semibold hover:bg-parchment cursor-pointer transition-colors" onclick="event.stopPropagation()">
+              <svg class="w-3.5 h-3.5 text-brass" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+              <span>Attach Photo</span>
+              <input type="file" accept="image/*" class="hidden single-photo-input" data-target-path="${photo.path}" />
+            </label>
+          </div>
+        </figure>
+      `;
+    }
+
+    function createProprietaryBadgeHtml() {
+      return `
+        <div class="w-full rounded-xl bg-parchmentDeep/70 border border-hairline px-5 py-4 flex items-center gap-3.5">
+          <div class="w-9 h-9 rounded-lg bg-propBg border border-rust/25 flex items-center justify-center shrink-0 text-rust">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="font-mono text-[11px] uppercase tracking-wider font-semibold text-rust">Proprietary / ITAR-Controlled Hardware — Visuals Restricted</div>
+            <p class="text-xs text-slateMuted mt-0.5">Flight and ground support hardware imagery omitted per NDA and export-control compliance.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // Wire up load/error handlers (including already-cached images) and lightbox clicks
+    function initializePhotoSlots(root = document) {
+      root.querySelectorAll('.adaptive-img').forEach(img => {
+        if (img.dataset.initialized) return;
+        img.dataset.initialized = 'true';
+
+        const slotRoot = img.closest('.photo-slot-root');
+        const frame = slotRoot.querySelector('.photo-frame');
+        const caption = slotRoot.querySelector('.photo-caption');
+        const placeholder = slotRoot.querySelector('.photo-placeholder');
+        const path = img.dataset.photoPath;
+
+        const handleLoaded = () => {
+          if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+            loadedDimensions[path] = `${img.naturalWidth}×${img.naturalHeight}`;
+            frame.classList.remove('hidden');
+            if (caption) caption.classList.remove('hidden');
+            if (placeholder) placeholder.classList.add('hidden');
+            updateLoadedCountBadge();
+          }
+        };
+
+        const handleError = () => {
+          frame.classList.add('hidden');
+          if (caption) caption.classList.add('hidden');
+          if (placeholder) placeholder.classList.remove('hidden');
+        };
+
+        img.addEventListener('load', handleLoaded);
+        img.addEventListener('error', handleError);
+
+        if (img.dataset.zoomable === 'true') {
+          img.addEventListener('click', e => {
+            e.stopPropagation();
+            openLightbox(img.src, img.dataset.caption);
+          });
+        }
+
+        // Handle already-cached images immediately
+        if (img.complete) {
+          if (img.naturalWidth > 0) {
+            handleLoaded();
+          } else {
+            handleError();
+          }
+        }
+      });
+
+      root.querySelectorAll('.single-photo-input').forEach(input => {
+        if (input.dataset.bound) return;
+        input.dataset.bound = 'true';
+        input.addEventListener('change', e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          attachPhotoToPath(input.dataset.targetPath, file);
+        });
+      });
+    }
+
+    function updateLoadedCountBadge() {
+      const count = Object.keys(loadedDimensions).length;
+      document.getElementById('loadedPhotoBadge').textContent = `${count}/${PHOTO_SLOTS.length}`;
+    }
+
+    function attachPhotoToPath(path, file) {
+      if (attachedPhotos[path]) URL.revokeObjectURL(attachedPhotos[path]);
+      attachedPhotos[path] = URL.createObjectURL(file);
+      refreshAllPhotoViews();
+      showToast(`Attached ${path.replace('images/', '')}`);
+    }
+
+    function refreshAllPhotoViews() {
+      renderAboutPortrait();
+      renderProjects();
+      renderPhotoChecklist();
+      if (activeModalProjectId) openModal(activeModalProjectId, true);
+    }
+
+    function renderAboutPortrait() {
+      const mount = document.getElementById('aboutPortraitMount');
+      const portraitSlot = PHOTO_SLOTS.find(s => s.path === 'images/aidan-portrait.jpg');
+      mount.innerHTML = createAdaptivePhotoHtml(portraitSlot, {
+        maxHeightClass: 'max-h-[420px]',
+        zoomable: false,
+        showCaption: false,
+      });
+      initializePhotoSlots(mount);
+    }
+
+    // ==================== FILTERING & PROJECT CARDS ====================
+    let activeFilter = 'All';
+    const FILTERS = ['All', 'Propulsion', 'Mechanical Design', 'Robotics'];
+
+    const filterBar = document.getElementById('filterBar');
+    const flagshipWrapper = document.getElementById('flagshipWrapper');
+    const flagshipGrid = document.getElementById('flagshipGrid');
+    const additionalWrapper = document.getElementById('additionalWrapper');
+    const additionalGrid = document.getElementById('additionalGrid');
+
+    function renderFilters() {
+      filterBar.innerHTML = FILTERS.map(filter => {
+        const count = filter === 'All'
+          ? PROJECTS.length
+          : PROJECTS.filter(p => p.tags.includes(filter)).length;
+        const isActive = activeFilter === filter;
+        const classes = isActive
+          ? 'bg-forest text-vellum border-forest font-semibold shadow-sm'
+          : 'bg-vellum text-slateMuted border-hairline hover:border-brass hover:text-ink';
+        return `
+          <button type="button" data-filter="${filter}" class="filter-btn px-3.5 py-2 rounded-xl border text-xs transition-all flex items-center gap-2 ${classes}">
+            <span>${filter}</span>
+            <span class="px-1.5 py-0.5 rounded font-mono text-[10px] ${isActive ? 'bg-vellum/20 text-vellum' : 'bg-parchmentDeep text-slateMuted'}">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          renderFilters();
+          renderProjects();
+        });
+      });
+    }
+
+    function createProjectCard(project) {
+      const tagsHtml = project.tags.map(tag => `
+        <span class="inline-block px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${TAG_STYLES[tag] || ''}">${tag}</span>
+      `).join('');
+
+      const metricCount = project.flagship ? 3 : 2;
+      const metricsHtml = project.metrics.slice(0, metricCount).map(m => `
+        <div class="px-2.5 py-1.5 rounded-lg bg-parchment border border-hairline/80">
+          <div class="text-[10px] uppercase tracking-wider text-slateMuted">${m.label}</div>
+          <div class="font-mono text-xs text-ink font-semibold mt-0.5 truncate">${m.value}</div>
+        </div>
+      `).join('');
+
+      const metricsGridClass = metricCount === 3 ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-2';
+
+      let mediaSection = '';
+      if (project.proprietary) {
+        mediaSection = `<div class="px-5 pt-5 sm:px-6 sm:pt-6">${createProprietaryBadgeHtml()}</div>`;
+      } else if (project.photos && project.photos.length > 0) {
+        mediaSection = `
+          <div class="px-5 pt-5 sm:px-6 sm:pt-6">
+            ${createAdaptivePhotoHtml(project.photos[0], {
+              maxHeightClass: project.flagship ? 'max-h-[340px]' : 'max-h-[240px]',
+              zoomable: false,
+              showCaption: false,
+            })}
+          </div>
+        `;
+      }
+
+      return `
+        <article
+          data-project-id="${project.id}"
+          tabindex="0"
+          role="button"
+          class="project-card vellum-card vellum-card-hover group cursor-pointer rounded-2xl overflow-hidden flex flex-col focus:outline-none focus:ring-2 focus:ring-brass"
+        >
+          ${mediaSection}
+
+          <div class="p-5 sm:p-6 flex-1 flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap gap-1.5">${tagsHtml}</div>
+              ${project.externalLink ? `
+                <span class="px-2 py-0.5 rounded bg-parchment border border-brass/50 font-mono text-[10px] font-semibold text-ink">
+                  LIVE SITE ↗
+                </span>
+              ` : ''}
+            </div>
+
+            <h3 class="font-display text-lg sm:text-xl font-bold text-ink group-hover:text-forest transition-colors leading-snug">
+              ${project.title}
+            </h3>
+            <p class="mt-1 font-mono text-[11px] text-slateMuted">${project.org} · ${project.dates}</p>
+            <p class="mt-3 text-sm text-slateMuted leading-relaxed flex-1">
+              ${project.summary}
+            </p>
+
+            <div class="mt-4 grid ${metricsGridClass} gap-2">
+              ${metricsHtml}
+            </div>
+
+            <div class="mt-4 pt-3.5 border-t border-hairline/80 flex items-center justify-between text-xs font-semibold text-forest">
+              <span>View Case Study</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderProjects() {
+      const filtered = activeFilter === 'All'
+        ? PROJECTS
+        : PROJECTS.filter(p => p.tags.includes(activeFilter));
+
+      const flagship = filtered.filter(p => p.flagship);
+      const additional = filtered.filter(p => !p.flagship);
+
+      flagshipWrapper.classList.toggle('hidden', flagship.length === 0);
+      additionalWrapper.classList.toggle('hidden', additional.length === 0);
+
+      flagshipGrid.innerHTML = flagship.map(createProjectCard).join('');
+      additionalGrid.innerHTML = additional.map(createProjectCard).join('');
+
+      initializePhotoSlots(flagshipGrid);
+      initializePhotoSlots(additionalGrid);
+
+      document.querySelectorAll('.project-card').forEach(card => {
+        const openHandler = () => openModal(card.dataset.projectId);
+        card.addEventListener('click', openHandler);
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openHandler();
+          }
+        });
+      });
+    }
+
+    // ==================== CASE STUDY MODAL ====================
+    const modal = document.getElementById('projectModal');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalPanel = document.getElementById('modalPanel');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    let activeModalProjectId = null;
+
+    function openModal(projectId, isRefresh = false) {
+      const project = PROJECTS.find(p => p.id === projectId);
+      if (!project) return;
+      activeModalProjectId = projectId;
+
+      document.getElementById('modalTags').innerHTML = project.tags.map(tag => `
+        <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${TAG_STYLES[tag] || ''}">${tag}</span>
+      `).join('');
+      document.getElementById('modalTitle').textContent = project.title;
+      document.getElementById('modalMeta').textContent = `${project.role} | ${project.org} | ${project.dates}`;
+
+      document.getElementById('modalMetrics').innerHTML = project.metrics.map(m => `
+        <div class="p-3 rounded-xl bg-parchment border border-hairline">
+          <div class="text-[10px] uppercase tracking-wider text-slateMuted">${m.label}</div>
+          <div class="font-mono text-sm font-semibold text-ink mt-0.5">${m.value}</div>
+        </div>
+      `).join('');
+
+      const linkWrapper = document.getElementById('modalLinkWrapper');
+      if (project.externalLink) {
+        linkWrapper.classList.remove('hidden');
+        linkWrapper.innerHTML = `
+          <a href="${project.externalLink.url}" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-forest text-vellum font-semibold text-sm hover:bg-forestHover transition-colors">
+            <span>${project.externalLink.label}</span>
+          </a>
+        `;
+      } else {
+        linkWrapper.classList.add('hidden');
+        linkWrapper.innerHTML = '';
+      }
+
+      const galleryEl = document.getElementById('modalGallery');
+      if (project.proprietary) {
+        galleryEl.innerHTML = createProprietaryBadgeHtml();
+      } else {
+        galleryEl.innerHTML = project.photos.map(photo => `
+          <div class="flex flex-col items-center max-w-full">
+            ${createAdaptivePhotoHtml(photo, {
+              maxHeightClass: 'max-h-[480px]',
+              zoomable: true,
+              showCaption: true,
+            })}
+          </div>
+        `).join('');
+        initializePhotoSlots(galleryEl);
+      }
+
+      document.getElementById('modalSections').innerHTML = `
+        <div>
+          <h4 class="font-display text-lg font-bold text-ink mb-1.5">Overview &amp; Objective</h4>
+          <p class="text-sm sm:text-base text-slateMuted leading-relaxed">${project.overview}</p>
+        </div>
+        <div>
+          <h4 class="font-display text-lg font-bold text-ink mb-1.5">Engineering Analysis &amp; Design</h4>
+          <p class="text-sm sm:text-base text-slateMuted leading-relaxed">${project.analysis}</p>
+        </div>
+        <div>
+          <h4 class="font-display text-lg font-bold text-ink mb-1.5">Testing &amp; Validation</h4>
+          <p class="text-sm sm:text-base text-slateMuted leading-relaxed">${project.validation}</p>
+        </div>
+      `;
+
+      document.getElementById('modalStack').innerHTML = project.stack.map(item => `
+        <span class="px-3 py-1 rounded-lg bg-parchment border border-hairline text-xs font-medium text-ink">${item}</span>
+      `).join('');
+
+      if (!isRefresh) {
+        const modalBody = document.getElementById('modalBody');
+        if (modalBody) modalBody.scrollTop = 0;
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(() => {
+          modalBackdrop.classList.remove('opacity-0');
+          modalPanel.classList.remove('opacity-0', 'scale-95');
+        });
+      }
+    }
+
+    function closeModal() {
+      activeModalProjectId = null;
+      modalBackdrop.classList.add('opacity-0');
+      modalPanel.classList.add('opacity-0', 'scale-95');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }, 200);
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', closeModal);
+
+    // ==================== LIGHTBOX VIEWER ====================
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxBackdrop = document.getElementById('lightboxBackdrop');
+    const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    function openLightbox(src, caption) {
+      lightboxImg.src = src;
+      lightboxImg.alt = caption || '';
+      lightboxCaption.textContent = caption || '';
+      lightboxModal.classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      lightboxImg.src = '';
+    }
+
+    closeLightboxBtn.addEventListener('click', closeLightbox);
+    lightboxBackdrop.addEventListener('click', closeLightbox);
+
+    // ==================== PORTFOLIO PHOTO MANAGER DRAWER ====================
+    const photoDrawer = document.getElementById('photoDrawer');
+    const openPhotoDrawerBtn = document.getElementById('openPhotoDrawerBtn');
+    const closePhotoDrawerBtn = document.getElementById('closePhotoDrawerBtn');
+    const photoDrawerBackdrop = document.getElementById('photoDrawerBackdrop');
+    const batchPhotoInput = document.getElementById('batchPhotoInput');
+    const hideEmptyToggle = document.getElementById('hideEmptyToggle');
+
+    function renderPhotoChecklist() {
+      const container = document.getElementById('photoChecklist');
+      const groups = [...new Set(PHOTO_SLOTS.map(s => s.group))];
+
+      container.innerHTML = groups.map(groupName => {
+        const items = PHOTO_SLOTS.filter(s => s.group === groupName);
+        return `
+          <div class="space-y-2">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-brass font-semibold pt-1">${groupName}</div>
+            ${items.map(slot => {
+              const dims = loadedDimensions[slot.path];
+              const isLoaded = Boolean(dims);
+              return `
+                <div class="p-3 rounded-xl border ${isLoaded ? 'bg-mechBg/60 border-forest/30' : 'bg-parchment border-hairline'} flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <code class="text-[11px] font-mono font-semibold text-ink truncate">${slot.path}</code>
+                      ${isLoaded
+                        ? `<span class="shrink-0 px-1.5 py-0.5 rounded bg-forest text-vellum font-mono text-[9px]">${dims}</span>`
+                        : `<span class="shrink-0 px-1.5 py-0.5 rounded bg-parchmentDeep text-slateMuted font-mono text-[9px]">Missing</span>`
+                      }
+                    </div>
+                    <div class="text-[11px] text-slateMuted mt-0.5 leading-snug">${slot.source}</div>
+                  </div>
+                  <label class="shrink-0 px-2.5 py-1.5 rounded-lg ${isLoaded ? 'bg-forest text-vellum' : 'bg-vellum border border-brass/70 text-ink'} text-[11px] font-semibold cursor-pointer hover:opacity-90">
+                    <span>${isLoaded ? 'Replace' : 'Attach'}</span>
+                    <input type="file" accept="image/*" class="hidden single-photo-input" data-target-path="${slot.path}" />
+                  </label>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }).join('');
+
+      initializePhotoSlots(container);
+    }
+
+    batchPhotoInput.addEventListener('change', e => {
+      const files = Array.from(e.target.files || []);
+      let matched = 0;
+      files.forEach(file => {
+        const lower = file.name.toLowerCase();
+        const slot = PHOTO_SLOTS.find(s => s.path.toLowerCase().endsWith('/' + lower) || s.path.toLowerCase().replace('images/', '') === lower);
+        if (slot) {
+          if (attachedPhotos[slot.path]) URL.revokeObjectURL(attachedPhotos[slot.path]);
+          attachedPhotos[slot.path] = URL.createObjectURL(file);
+          matched++;
+        }
+      });
+      if (matched > 0) {
+        refreshAllPhotoViews();
+        showToast(`Loaded ${matched} photo${matched > 1 ? 's' : ''}`);
+      } else if (files.length > 0) {
+        showToast('No exact filename match — use an individual Attach button below.');
+      }
+      batchPhotoInput.value = '';
+    });
+
+    hideEmptyToggle.addEventListener('change', e => {
+      document.body.classList.toggle('hide-empty-frames', e.target.checked);
+    });
+
+    openPhotoDrawerBtn.addEventListener('click', () => {
+      photoDrawer.classList.remove('hidden');
+      renderPhotoChecklist();
+    });
+    closePhotoDrawerBtn.addEventListener('click', () => photoDrawer.classList.add('hidden'));
+    photoDrawerBackdrop.addEventListener('click', () => photoDrawer.classList.add('hidden'));
+
+    // Escape key closes lightbox, modal, or drawer in priority order
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (!lightboxModal.classList.contains('hidden')) {
+          closeLightbox();
+        } else if (!modal.classList.contains('hidden')) {
+          closeModal();
+        } else if (!photoDrawer.classList.contains('hidden')) {
+          photoDrawer.classList.add('hidden');
+        }
+      }
+    });
+
+    // ==================== MOBILE MENU & SCROLL SPY ====================
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = ['projects', 'experience', 'skills', 'about', 'contact']
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY + 120;
+      let current = '';
+      sections.forEach(sec => {
+        if (sec.offsetTop <= scrollY) current = sec.id;
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+      });
+    }, { passive: true });
+
+    // ==================== COPY EMAIL & TOAST ====================
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toastMessage');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastMessage.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2400);
+    }
+
+    copyEmailBtn.addEventListener('click', () => {
+      const email = 'aidanwjones@berkeley.edu';
+      const tempInput = document.createElement('textarea');
+      tempInput.value = email;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try { document.execCommand('copy'); } catch (err) {}
+      document.body.removeChild(tempInput);
+      showToast('Email copied to clipboard');
+    });
+
+    // Initialize Page
+    renderAboutPortrait();
+    renderFilters();
+    renderProjects();
+    renderPhotoChecklist();
+  </script>
+</body>
+</html>
